@@ -1,7 +1,9 @@
 alias v="nvim"
-alias acli="arduino-cli"
-alias sourcez="source ~/.config/zsh/.zshrc"
-alias dotfiles="cd ~/.dotfiles"
-alias clearvimswap='rm -v ~/.local/state/nvim/swap/*'
 alias cd="z"
 alias ls="eza"
+alias acli="arduino-cli"
+alias idf-env="source $HOME/esp/esp-idf/export.sh"
+alias sz="source $HOME/.config/zsh/.zshrc"
+alias dotfiles="cd ~/.dotfiles"
+alias cvs="rm -v ~/.local/state/nvim/swap/*"
+alias ssh="kitten ssh"

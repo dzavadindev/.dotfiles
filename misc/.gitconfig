@@ -13,18 +13,23 @@
 
 [core]
 	editor = nvim
+
 [merge]
     tool = meld
     conflictstyle = zdiff3
-
 [mergetool]
     prompt = false
 	keepBackup = false
-
 [mergetool "meld"]
     cmd = meld --output "$MERGED" "$LOCAL" "$BASE" "$REMOTE"
     trustExitCode = false
+
 [diff]
 	tool = critique
 [difftool "critique"]
-	cmd = critique difftool \"$LOCAL\" \"$REMOTE\"
+	cmd = critique difftool "$LOCAL" "$REMOTE"
+
+[pager]
+    diff = ydiff -s
+[color]
+    diff = never

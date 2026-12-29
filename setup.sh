@@ -66,9 +66,11 @@ mkdir -p "${HOME}/Pictures/Wallpapers"
 cp $DOTFILES/wpp/* ${HOME}/Pictures/Wallpapers
 
 # --- 5. install scripts -------------------------------------------------
-sudo install -Dm755 "$DOTFILES/scripts/install-zen.sh" /usr/local/bin/install-zen
-sudo install -Dm755 "$DOTFILES/scripts/custom_krita_launucher.sh" /usr/local/bin/custom-krita-launcher
-sudo install -Dm755 "$DOTFILES/scripts/install-apps-list.sh" /usr/local/bin/install-apps-list
+sudo install -Dm755 "$DOTFILES/scripts/install-zen.sh" "$HOME/.local/bin/install-zen"
+sudo install -Dm755 "$DOTFILES/scripts/custom_krita_launucher.sh" "$HOME/.local/bin/custom-krita-launcher"
+sudo install -Dm755 "$DOTFILES/scripts/install-apps-list.sh" "$HOME/.local/bin/install-apps-list"
+sudo install -Dm755 "$DOTFILES/scripts/screenshot.sh" "$HOME/.local/bin/screenshot"
+sudo install -Dm755 "$DOTFILES/scripts/safeeyes-fullscreen-restore.sh" "$HOME/.local/safeeyes-fr"
 
 # --- 6. install Material Symbols ----------------------------------------
 mkdir -p $HOME/.local/share/fonts/MaterialDesign/
@@ -79,8 +81,7 @@ curl -sS https://starship.rs/install.sh | sh
 ln -s "$DOTFILES/starship.toml" "$XDG_CONFIG_HOME"
 
 # --- 8. apps and stuff --------------------------------------------------
-
-install-apps
+install-apps-list
 
 # --- 9. shell -----------------------------------------------------------
 [[ $SHELL != */zsh ]] && chsh -s /bin/zsh || true

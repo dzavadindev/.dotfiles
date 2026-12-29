@@ -1,0 +1,32 @@
+{
+  "Header Guard": {
+      "prefix": "ifndef",
+      "body": [
+        "#ifndef ${1:HEADER_H}",
+        "#define ${1:HEADER_H}",
+        "",
+        "$0",
+        "",
+        "#endif // ${1:HEADER_H}"
+      ],
+      "description": "C header include guard"
+    },
+    "Function": {
+        "prefix": "func",
+        "body": [
+            "${1:void} ${2:function_name}(${3:void}) {",
+            "    $0",
+            "}"
+        ],
+        "description": "C function definition"
+    },
+    "Struct": {
+        "prefix": "struct",
+        "body": [
+            "typedef struct {",
+            "    $0",
+            "} ${1:StructName};"
+        ],
+        "description": "C typedef struct"
+    }
+}

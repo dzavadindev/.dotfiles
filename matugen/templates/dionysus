@@ -1,0 +1,4 @@
+[colors]
+primary={{ base16.base01.default.hex }}
+secondary={{ base16.base06.default.hex }}
+tertiary={{ base16.base08.default.hex }}

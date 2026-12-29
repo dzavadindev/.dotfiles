@@ -3,12 +3,20 @@
     "model": "openai/gpt-6.1-sol",
     "mcp": {
         "context7": {
-          "type": "remote",
-          "url": "https://mcp.context7.com/mcp",
-          "enabled": true,
-          "headers": {
-            "Authorization": "Bearer {file:~/.secrets/context7-key}"
-          }
+            "type": "remote",
+            "url": "https://mcp.context7.com/mcp",
+            "enabled": true,
+            "headers": {
+                "Authorization": "Bearer {file:~/.secrets/context7-key}"
+            }
         }
-    }
+    },
+    "providers": {
+        "ollama": {
+            "settings": {
+                "baseURL": "http://192.168.1.30:11434/v1",
+                "apiKey": "dan",
+            },
+        },
+    },
 }

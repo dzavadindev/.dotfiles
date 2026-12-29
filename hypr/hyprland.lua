@@ -2,38 +2,14 @@
 ---- MONITORS ----
 ------------------
 
--- Main monitor via DP
-hl.monitor({
-	output = "DP-2",
-	mode = "1920x1080@144",
-	position = "0x0",
-	scale = 1,
-})
-
--- Main Laptop monitor
-hl.monitor({
-	output = "eDP-1",
-	mode = "1920x1080@60",
-	position = "auto",
-	scale = 1.2,
-	mirror = "eDP-1",
-})
-
--- Mirror any new monitors plugged in.
-hl.monitor({
-	output = "",
-	mode = "preferred",
-	position = "auto",
-	scale = 1,
-	mirror = "eDP-1",
-})
+require("monitors")
 
 ---------------------
 ---- MY PROGRAMS ----
 ---------------------
 
 local terminal = "kitty"
-local fileExplorer = "dolphin"
+local fileExplorer = "nautilus"
 local notes =
 	"/usr/bin/flatpak run --branch=stable --arch=x86_64 --command=obsidian.sh --file-forwarding md.obsidian.Obsidian @@u %U @@"
 local browser = "/home/dan/zen-browser/zen"
@@ -61,7 +37,7 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("wl-paste --type text --watch cliphist store")
 	hl.exec_cmd("wl-paste --type image --watch cliphist store")
 
-	hl.exec_cmd("$XDG_CONFIG_HOME/hypr/scripts/safeeyes_fullscreen_restore.sh")
+	hl.exec_cmd("safeeyes-fr")
 
 	hl.exec_cmd("[workspace 1 silent] " .. browser)
 	hl.exec_cmd("[workspace 2 silent] " .. "discord")
@@ -83,13 +59,12 @@ hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 hl.env("GDK_BACKEND", "wayland")
 hl.env("QT_QPA_PLATFORMTHEME", "qtengine")
-hl.env("PATH", "$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin")
+hl.env("PATH", os.getenv("HOME") .. "/.local/bin:/usr/local/bin:/usr/bin:/bin")
 
 -----------------------
 ----- PERMISSIONS -----
 -----------------------
 
-hl.permission("/usr/(bin|local/bin)/flameshot", "screencopy", "allow")
 hl.permission("/usr/(lib|libexec|lib64)/xdg-desktop-portal-hyprland", "screencopy", "allow")
 hl.permission("/usr/(bin|local/bin)/hyprpm", "plugin", "allow")
 
@@ -112,11 +87,7 @@ hl.config({
 		},
 		resize_on_border = false,
 		allow_tearing = false,
-		layout = "master",
-	},
-
-	master = {
-		new_status = "slave",
+		layout = "dwindle",
 	},
 
 	cursor = {
@@ -150,6 +121,7 @@ hl.config({
 		font_family = "FiraCode Nerd Font",
 		focus_on_activate = true,
 		render_unfocused_fps = 60,
+		vrr = 2,
 	},
 
 	input = {
@@ -209,11 +181,8 @@ hl.bind(mainMod .. " + I", hl.dsp.layout("togglesplit"))
 hl.bind(mainMod .. " + Z", hl.dsp.window.fullscreen_state({ internal = 1, client = 1, action = "toggle" }))
 hl.bind(mainMod .. " + Return", hl.dsp.window.fullscreen_state({ internal = 2, client = 2, action = "toggle" }))
 
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("$HOME/.config/hypr/scripts/screenshot.sh"))
-hl.bind(
-	mainMod .. " + CTRL + SHIFT + S",
-	hl.dsp.exec_cmd("grim -g '$(slurp)' -t ppm - | satty --filename - --fullscreen")
-)
+hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("screenshot quick"))
+hl.bind(mainMod .. " + CTRL + SHIFT + S", hl.dsp.exec_cmd("screenshot full"))
 
 hl.bind(mainMod .. " + h", hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + l", hl.dsp.focus({ direction = "right" }))
@@ -270,6 +239,8 @@ hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true 
 ---- WINDOWS AND WORKSPACES ----
 --------------------------------
 
+-- General Rules
+
 hl.window_rule({
 	name = "suppress-maximize-events",
 	match = { class = ".*" },
@@ -287,17 +258,6 @@ hl.window_rule({
 		pin = false,
 	},
 	no_focus = true,
-})
-
-hl.window_rule({
-	name = "shimeji",
-	match = {
-		class = "com-group_finity-mascot-Main",
-	},
-	float = true,
-	no_blur = true,
-	no_focus = true,
-	no_shadow = true,
 })
 
 hl.window_rule({
@@ -319,17 +279,7 @@ hl.window_rule({
 	no_anim = true,
 })
 
-hl.window_rule({
-	name = "picture-in-picture1",
-	match = {
-		title = "Picture-in-Picture",
-		class = "zen",
-	},
-	float = true,
-	pin = true,
-	size = "436 245",
-	move = "1476 791",
-})
+-- Popout Windows
 
 hl.window_rule({
 	name = "picture-in-picture2",
@@ -338,16 +288,6 @@ hl.window_rule({
 	},
 	float = true,
 	pin = true,
-})
-
-hl.window_rule({
-	name = "kdenlive-sources",
-	match = {
-		title = "Kdenlive",
-		float = true,
-	},
-	move = "466 215",
-	size = "990 600",
 })
 
 hl.window_rule({
@@ -360,21 +300,20 @@ hl.window_rule({
 })
 
 hl.window_rule({
+	name = "jetbrains-ide",
+	match = { class = "jetbrains-idea" },
+	float = true,
+	center = true,
+})
+
+-- Custom Tweaks
+hl.window_rule({
 	name = "tmodloader",
 	match = {
 		title = "^Terraria.*$",
 		class = "dotnet",
 	},
 	fullscreen = true,
-})
-
-hl.window_rule({
-	name = "hyprland-share-picker",
-	match = {
-		title = "kdenlive-sources",
-	},
-	move = "679 287",
-	size = "359 459",
 })
 
 hl.window_rule({
@@ -386,15 +325,6 @@ hl.window_rule({
 })
 
 hl.window_rule({
-	name = "godot-game",
-	match = {
-		title = "^.*DEBUG.*$",
-	},
-	float = true,
-	size = "1600 900",
-})
-
-hl.window_rule({
 	name = "meld",
 	match = {
 		title = "org.gnome.Meld",
@@ -402,13 +332,79 @@ hl.window_rule({
 	maximize = true,
 })
 
+-- Focus fixes
+
 hl.window_rule({
-	match = { class = "jetbrains-idea" },
+	name = "fix-valheim-unfocus-lag",
+	match = { class = "valheim.x86_64" },
+	render_unfocused = true,
+})
+
+hl.window_rule({
+	name = "fix-sts2-unfocus-lag",
+	match = { class = "Slay the Spire 2" },
+	render_unfocused = true,
+})
+
+-- Modal windows
+hl.window_rule({
+	name = "file-dialogue",
+	match = { class = "xdg-desktop-portal-gtk" },
+	size = { 1175, 730 },
 	float = true,
 	center = true,
 })
 
 hl.window_rule({
-	match = { class = "valheim.x86_64" },
-	render_unfocused = true,
+	name = "hyprland-share-picker",
+	match = {
+		class = "hyprland-share-picker",
+	},
+	size = { 960, 800 },
+	float = true,
+	center = true,
+})
+
+hl.window_rule({
+	name = "satty",
+	match = {
+		class = "com.gabm.satty",
+	},
+	size = { 1400, 885 },
+	float = true,
+	center = true,
+	focus_on_activate = true,
+	stay_focused = true,
+})
+
+hl.window_rule({
+	name = "picture-in-picture1",
+	match = {
+		title = "Picture-in-Picture",
+		class = "zen",
+	},
+	size = { 435, 245 },
+	float = true,
+	pin = true,
+	center = true,
+})
+
+hl.window_rule({
+	name = "godot-game",
+	match = {
+		title = "^.*DEBUG.*$",
+	},
+	size = { 1600, 900 },
+	float = true,
+	center = true,
+})
+
+hl.window_rule({
+	name = "kdenlive-sources",
+	match = {
+		title = "Kdenlive",
+		float = true,
+	},
+	size = { 990, 600 },
+	center = true,
 })

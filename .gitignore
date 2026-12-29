@@ -1,12 +1,12 @@
 quickshell/.qmlls.ini
-hamr/plugin-indexes.json
-hamr/search-history.json
-hamr/config.json
 
 opencode/node_modules
 opencode/bun.lock
 opencode/package.json
 opencode/service.json
 
-hypr/monitors.conf
+dionysus/colors.ini
+
+hypr/monitors.lua
+
 zsh/shell/secret-keys.sh

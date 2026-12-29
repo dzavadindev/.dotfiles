@@ -32,6 +32,7 @@ export FZF_CTRL_R_OPTS="--style minimal --color 16 --info inline --no-sort --no-
 # colored man pages
 export MANPAGER="less -R --use-color -Dd+r -Du+b"
 export LESS="R --use-color -Dd+r -Du+b"
+export PARU_PAGER="nvim -R -"
 
 export LESS_TERMCAP_mb=$'\e[1;31m'
 export LESS_TERMCAP_md=$'\e[1;36m'
